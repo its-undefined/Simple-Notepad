@@ -461,11 +461,11 @@ textarea:focus {
   bottom: 20%;
   left: 50%;
   transform: translateX(-50%);
-  padding: 15px;
+  padding: 10px;
   opacity: 0;
-  transition: 0.5s;
+  transition: 0.25s;
   pointer-events: none;
-  border-radius: 6.5px;
+  border-radius: 5px;
 
   text-align: center;
   color: black;

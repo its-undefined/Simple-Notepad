@@ -92,6 +92,28 @@ function trashButtons() {
   deleteButton.classList.remove('hidden');
 }
 
+// Close note
+const closeButton = document.getElementById('closeButton');
+closeButton.addEventListener('click', closeNote);
+function closeNote() {
+  const title = noteTitle.value;
+  const content = textArea.value;
+
+  if (title || content) {
+    showToast(translate('noteClosed'));
+  } else {
+    showToast(translate('nothingToClose'));
+    return;
+  }
+
+  currentNoteId = null;
+  localStorage.removeItem('noteId');
+
+  noteTitle.value = "";
+  textArea.value = "";
+  noteTitleInfo.textContent = translate('untitledNote');
+}
+
 // Save note
 const saveButton = document.getElementById('saveButton');
 saveButton.addEventListener('click', saveNote);
@@ -117,8 +139,6 @@ function saveNote() {
         notes[i].content = content;
       };
     }
-    currentNoteId = null;
-    localStorage.removeItem('noteId');
   } else {
     const id = Date.now();
     notes.push({
@@ -129,10 +149,6 @@ function saveNote() {
   }
 
   localStorage.setItem('notes', JSON.stringify(notes));
-  noteTitle.value = "";
-  textArea.value = "";
-  noteTitleInfo.textContent = translate('untitledNote');
-
   showToast(translate('noteSaved'));
   renderNotes();
   charCount();
