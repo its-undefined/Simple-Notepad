@@ -15,7 +15,8 @@ export const changelogTranslations = {
     changelogEntry12: "Redesigned language menu",
     changelogEntry13: "Added an info menu",
     changelogEntry14: "Improved action button layout for notes and trash",
-    changelogEntry15: "Redesigned language selection panel"
+    changelogEntry15: "Redesigned language selection panel",
+    changelogEntry16: "Added the ability to close notes"
   },
   de: {
     changelogEntry1: "Leistungsverbesserungen und Optimierungen",
@@ -32,7 +33,8 @@ export const changelogTranslations = {
     changelogEntry12: "Sprachmenü neu gestaltet",
     changelogEntry13: "Infomenü hinzugefügt",
     changelogEntry14: "Schaltflächen für Notizen und Papierkorb neu angeordnet",
-    changelogEntry15: "Panel zur Auswahl der Sprachen überarbeitet"
+    changelogEntry15: "Panel zur Auswahl der Sprachen überarbeitet",
+    changelogEntry16: "Möglichkeit hinzugefügt, Notizen zu schließen"
   },
   fr: {
     changelogEntry1: "Améliorations des performances et optimisations",
@@ -49,7 +51,8 @@ export const changelogTranslations = {
     changelogEntry12: "Menu des langues repensé",
     changelogEntry13: "Ajout d'un menu d'information",
     changelogEntry14: "Réorganisation des boutons d’action des notes et de la corbeille",
-    changelogEntry15: "Panneau de sélection des langues repensé"
+    changelogEntry15: "Panneau de sélection des langues repensé",
+    changelogEntry16: "Ajout de la possibilité de fermer les notes"
   },
   ru: {
     changelogEntry1: "Улучшена производительность и стабильность",
@@ -66,6 +69,7 @@ export const changelogTranslations = {
     changelogEntry12: "Переработано меню языков",
     changelogEntry13: "Добавлено информационное меню",
     changelogEntry14: "Переработано расположение кнопок для заметок и корзины",
-    changelogEntry15: "Переработана панель смены языков"
+    changelogEntry15: "Переработана панель смены языков",
+    changelogEntry16: "Добавлена возможность закрывать заметки"
   }
 };
