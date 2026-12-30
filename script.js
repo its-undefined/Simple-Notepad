@@ -83,6 +83,7 @@ function noteButtons() {
   trashButton.classList.remove('hidden');
   restoreButton.classList.add('hidden');
   deleteButton.classList.add('hidden');
+  closeButton.classList.remove('hidden');
 }
 
 function trashButtons() {
@@ -90,6 +91,15 @@ function trashButtons() {
   trashButton.classList.add('hidden');
   restoreButton.classList.remove('hidden');
   deleteButton.classList.remove('hidden');
+  closeButton.classList.remove('hidden');
+}
+
+function hideActionButtons() {
+  saveButton.classList.add('hidden');
+  trashButton.classList.add('hidden');
+  restoreButton.classList.add('hidden');
+  deleteButton.classList.add('hidden');
+  closeButton.classList.add('hidden');
 }
 
 // Close note
@@ -101,6 +111,7 @@ function closeNote() {
 
   if (title || content) {
     showToast(translate('noteClosed'));
+    hideActionButtons();
   } else {
     showToast(translate('nothingToClose'));
     return;
@@ -177,8 +188,11 @@ function moveToTrash(id) {
 
   if (currentNoteId === id) {
     currentNoteId = null;
+    localStorage.removeItem('noteId');
     noteTitle.value = "";
     textArea.value = "";
+
+    hideActionButtons();
     charCount();
   }
 
@@ -227,7 +241,7 @@ function deleteNote(id) {
   noteTitle.value = "";
   textArea.value = "";
 
-  noteButtons();
+  hideActionButtons();
   showToast(translate('noteDeleted'));
   renderNotes();
 }
@@ -461,16 +475,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedId = localStorage.getItem('noteId');
   notes = JSON.parse(localStorage.getItem('notes')) || [];
   if (savedId) {
-    const note = notes.find(n => n.id === Number(savedId));
+    const savedNoteId = Number(savedId);
+    const note = notes.find(n => n.id === savedNoteId);
+    const trashedNote = trash.find(n => n.id === savedNoteId);
+
     if (note) {
       currentNoteId = note.id;
       noteTitle.value = note.title;
       textArea.value = note.content;
       noteTitleInfo.textContent = `Название: ${note.title}`;
+      noteButtons();
+    } else if (trashedNote) {
+      currentNoteId = trashedNote.id;
+      noteTitle.value = trashedNote.title;
+      textArea.value = trashedNote.content;
+      noteTitleInfo.textContent = `Название: ${trashedNote.title}`;
+      trashButtons();
+    } else {
+      localStorage.removeItem('noteId');
+      hideActionButtons();
     }
+  } else {
+    hideActionButtons();
   }
 
-  cleanTrash();
   renderNotes();
   charCount();
   preload("images/sun.svg");
@@ -481,3 +509,4 @@ document.addEventListener('DOMContentLoaded', () => {
 updateTexts();
 updateChangelogVersion();
 defineNoteTitle();
+cleanTrash();

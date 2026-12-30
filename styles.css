@@ -450,14 +450,15 @@ textarea:focus {
 }
 
 .changelog li {
+  font-size: 15px;
   line-height: 1.15;
   margin-bottom: 3.5px;
 }
 
 .changelog li::before {
   content: "•";
-  font-size: 16px;
-  margin-right: 3px;
+  font-size: 15px;
+  margin-right: 4px;
 }
 
 /* 3. Notifications */
