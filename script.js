@@ -304,7 +304,7 @@ settingsButton.addEventListener('click', () => {
   settingsOverlay.classList.toggle('active');
 });
 
-// Toggle light/dark themes
+// Toggle dark theme
 const themeButton = document.getElementById('themeButton');
 themeButton.addEventListener('click', switchTheme);
 function switchTheme() {
@@ -325,6 +325,17 @@ translateButton.addEventListener('click', () => {
   changelogOverlay.classList.remove('active');
   infoOverlay.classList.remove('active');
 });
+
+// Define note title
+noteTitle.addEventListener('input', defineNoteTitle);
+function defineNoteTitle() {
+  const title = noteTitle.value.trim();
+  if (title) {
+    noteTitleInfo.textContent = `${translate('titleLabel')}${title}`;
+  } else {
+    noteTitleInfo.textContent = translate('noTitleLabel');
+  }
+}
 
 // Character counter
 textArea.addEventListener('input', charCount);
@@ -429,6 +440,7 @@ function changeLanguage(lang) {
   updateTexts();
   charCount();
   updateChangelogVersion()
+  defineNoteTitle();
 }
 
 // Load saved data on page load
@@ -468,3 +480,4 @@ document.addEventListener('DOMContentLoaded', () => {
 // Initialize UI translations
 updateTexts();
 updateChangelogVersion();
+defineNoteTitle();

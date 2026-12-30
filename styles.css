@@ -245,7 +245,8 @@ textarea:focus {
 }
 
 #charCounter,
-#noteTitleInfo {
+#noteTitleInfo,
+#noTitleLabel {
   margin: 0;
   font-size: 13px;
 }
@@ -347,6 +348,10 @@ textarea:focus {
   padding: 4px;
 }
 
+.translateOption:first-of-type {
+  margin: -3px 0 0 0;
+}
+
 .translateOption {
   display: flex;
   border: none;
@@ -392,7 +397,7 @@ textarea:focus {
 }
 
 .infoOverlay {
-  padding: 5px 8px 10px 8px;
+  padding: 3px 8px 10px 8px;
   width: 225px;
   overflow-wrap: anywhere;
   max-height: 200px;
@@ -420,7 +425,7 @@ textarea:focus {
 }
 
 .changelogOverlay .changelogVersion:first-of-type {
-  margin-top: 5px;
+  margin-top: 3px;
 }
 
 .changelogVersion {
