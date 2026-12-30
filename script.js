@@ -483,13 +483,13 @@ document.addEventListener('DOMContentLoaded', () => {
       currentNoteId = note.id;
       noteTitle.value = note.title;
       textArea.value = note.content;
-      noteTitleInfo.textContent = `Название: ${note.title}`;
+      noteTitleInfo.textContent = `${translate('titleLabel')}${title}`;
       noteButtons();
     } else if (trashedNote) {
       currentNoteId = trashedNote.id;
       noteTitle.value = trashedNote.title;
       textArea.value = trashedNote.content;
-      noteTitleInfo.textContent = `Название: ${trashedNote.title}`;
+      noteTitleInfo.textContent = `${translate('titleLabel')}${title}`;
       trashButtons();
     } else {
       localStorage.removeItem('noteId');
